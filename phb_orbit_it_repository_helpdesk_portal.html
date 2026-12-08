@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHB ORBIT — IT Repository, Helpdesk & Knowledge Base</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            phb: {
+              navy: '#00153E',
+              navyLight: '#0B245B',
+              green: '#009101',
+              greenDark: '#007301',
+              lime: '#8CBE21',
+              surface: '#F8FAFC',
+              border: '#E2E8F0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-phb-surface text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP CORPORATE IDENTITY BAR (Pematuhan Entiti Korporat PHB)         -->
+  <!-- ===================================================================== -->
+  <div class="bg-phb-navy text-white text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-phb-lime"></span>
+        <span class="font-medium tracking-wide">Pelaburan Hartanah Berhad (Entiti Korporat) — Hab Operasi & Repositori IT Dalaman</span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-300">
+        <span><i class="fa-solid fa-lock text-phb-lime mr-1"></i>Akses Terkawal Korporat</span>
+        <span class="hidden md:inline">|</span>
+        <span class="hidden md:inline">Pematuhan Polisi Keselamatan Maklumat & PDPA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SKRIN LOG MASUK (Dipaparkan apabila belum log masuk)               -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="flex-grow flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-md w-full bg-white rounded-2xl border border-phb-border shadow-sm overflow-hidden">
+      <!-- Header Kad Log Masuk -->
+      <div class="bg-phb-navy p-6 sm:p-8 text-white border-b-4 border-phb-green">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-bold text-lg tracking-tight text-phb-lime">
+            PHB
+          </div>
+          <div>
+            <h1 class="text-xl font-bold tracking-tight leading-tight">PHB ORBIT</h1>
+            <p class="text-xs text-slate-300">IT Repository, Helpdesk & Knowledge Base</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Sila log masuk menggunakan akaun berdaftar anda dan pilih mod peranan untuk menguji paparan pengguna atau pentadbir sistem IT.
+        </p>
+      </div>
+
+      <!-- Borang Log Masuk -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-5">
+        <div>
+          <label for="loginEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            E-mel Akaun Pengguna
+          </label>
+          <div class="relative">
+            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            <input
+              type="email"
+              id="loginEmail"
+              value="nurhaliza19398@gmail.com"
+              required
+              class="w-full pl-10 pr-4 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green focus:border-phb-green bg-slate-50 font-medium text-slate-900"
+              placeholder="nama@phb.com.my"
+            />
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Akaun pra-konfigurasi: <span class="font-semibold text-phb-navy">nurhaliza19398@gmail.com</span> (Akses Dwi-Peranan)
+          </p>
+        </div>
+
+        <!-- Pilihan Peranan (User / Admin) -->
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+            Pilih Peranan Akses Portal
+          </span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="loginRole" value="user" class="peer sr-only" checked />
+              <div class="p-3.5 rounded-xl border-2 border-phb-border peer-checked:border-phb-navy peer-checked:bg-phb-navy/5 transition text-center">
+                <i class="fa-solid fa-user-tie text-lg text-phb-navy mb-1"></i>
+                <div class="text-xs font-bold text-phb-navy">Staff / User</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Hantar tiket & baca SOP</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="loginRole" value="admin" class="peer sr-only" />
+              <div class="p-3.5 rounded-xl border-2 border-phb-border peer-checked:border-phb-green peer-checked:bg-emerald-50/60 transition text-center">
+                <i class="fa-solid fa-user-shield text-lg text-phb-green mb-1"></i>
+                <div class="text-xs font-bold text-phb-navy">IT Admin</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Urus semua tiket & KB</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-phb-navy hover:bg-phb-navyLight text-white font-semibold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-phb-green"
+        >
+          <span>Log Masuk ke PHB ORBIT</span>
+          <i class="fa-solid fa-arrow-right-to-bracket text-phb-lime"></i>
+        </button>
+
+        <!-- Butang Akses Pantas 1-Klik -->
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-[11px] text-center text-slate-400 mb-2.5">Atau masuk terus dengan 1-klik:</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="quickLogin('user')" class="py-2 px-3 rounded-lg border border-phb-border hover:bg-slate-50 text-xs font-medium text-phb-navy transition">
+              Masuk sebagai User
+            </button>
+            <button type="button" onclick="quickLogin('admin')" class="py-2 px-3 rounded-lg border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-xs font-semibold text-phb-green transition">
+              Masuk sebagai Admin
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. APLIKASI UTAMA PHB ORBIT (Dipaparkan selepas berjaya log masuk)    -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden flex-col flex-grow">
+
+    <!-- Header Navigasi Utama -->
+    <header class="bg-white border-b border-phb-border sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <!-- Jenama PHB ORBIT -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-phb-navy flex items-center justify-center text-white font-bold text-base tracking-tight border-b-4 border-phb-green">
+            PHB
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold text-phb-navy tracking-tight">PHB ORBIT</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">v2.4 Repository</span>
+            </div>
+            <span class="block text-xs text-slate-500">Pelaburan Hartanah Berhad — IT Self-Service & Knowledge Hub</span>
+          </div>
+        </div>
+
+        <!-- Kawalan Pengguna, Penukar Peranan Pantas & Log Keluar -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Penukar Peranan Pantas (Role Switcher) -->
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-phb-border" title="Tukar peranan antara Staff/User dan IT Admin">
+            <button
+              id="switchUserBtn"
+              onclick="switchRole('user')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-user"></i>
+              <span>User</span>
+            </button>
+            <button
+              id="switchAdminBtn"
+              onclick="switchRole('admin')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>IT Admin</span>
+            </button>
+          </div>
+
+          <!-- Info Akaun Semasa -->
+          <div class="hidden lg:flex flex-col text-right border-l border-slate-200 pl-3">
+            <span id="headerUserEmail" class="text-xs font-semibold text-phb-navy">nurhaliza19398@gmail.com</span>
+            <span id="headerRoleBadge" class="text-[11px] font-medium text-phb-green">Peranan: IT Admin</span>
+          </div>
+
+          <!-- Butang Log Keluar -->
+          <button
+            onclick="handleLogout()"
+            class="px-3.5 py-2 rounded-xl border border-phb-border hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1.5"
+            title="Log keluar daripada sesi semasa"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Log Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Navigasi Tab Modul -->
+      <div class="bg-slate-50/80 border-t border-phb-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-6 overflow-x-auto">
+          <button
+            id="tabTicketsBtn"
+            onclick="switchTab('tickets')"
+            class="py-3 text-sm font-semibold border-b-2 border-phb-green text-phb-navy flex items-center gap-2 whitespace-nowrap transition"
+          >
+            <i class="fa-solid fa-ticket text-phb-green"></i>
+            <span>Pengurusan Tiket Helpdesk</span>
+            <span id="tabTicketCount" class="text-xs px-2 py-0.5 rounded-full bg-phb-navy text-white">0</span>
+          </button>
+
+          <button
+            id="tabKbBtn"
+            onclick="switchTab('kb')"
+            class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-phb-navy flex items-center gap-2 whitespace-nowrap transition"
+          >
+            <i class="fa-solid fa-book-open"></i>
+            <span>Knowledge Base & IT Repository</span>
+            <span id="tabKbCount" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+      <!-- Banner Status Peranan Semasa -->
+      <div id="roleBanner" class="rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div id="roleBannerIcon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white bg-phb-navy">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="roleBannerTitle" class="text-sm sm:text-base font-bold text-phb-navy">Mod Pentadbir IT (IT Admin)</h2>
+              <span id="roleBannerTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-phb-green">Akses Penuh Repositori & Tiket</span>
+            </div>
+            <p id="roleBannerDesc" class="text-xs text-slate-600 mt-0.5">
+              Anda boleh memantau semua tiket kakitangan PHB, mengemas kini status penyelesaian, serta mengurus artikel Knowledge Base & SOP IT.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            onclick="openNewTicketModal()"
+            class="bg-phb-navy hover:bg-phb-navyLight text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm"
+          >
+            <i class="fa-solid fa-plus text-phb-lime"></i>
+            <span>Cipta Tiket Baharu</span>
+          </button>
+          <button
+            id="adminNewKbTopBtn"
+            onclick="openKbEditorModal()"
+            class="bg-phb-green hover:bg-phb-greenDark text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm"
+          >
+            <i class="fa-solid fa-file-circle-plus"></i>
+            <span>Tambah SOP / KB</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kad Metrik KPI -->
+      <section aria-label="Ringkasan Metrik IT" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white border border-phb-border rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <p id="kpiTotalLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Tiket</p>
+            <p id="kpiTotalValue" class="text-2xl font-bold text-phb-navy mt-1">0</p>
+            <p id="kpiTotalSub" class="text-[11px] text-slate-400 mt-1">Rekod keseluruhan sistem</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-phb-navy/5 text-phb-navy flex items-center justify-center text-lg">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+        </div>
+
+        <div class="bg-white border border-phb-border rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tiket Terbuka / Aktif</p>
+            <p id="kpiOpenValue" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Baharu & Dalam Tindakan</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+        </div>
+
+        <div class="bg-white border border-phb-border rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tiket Selesai</p>
+            <p id="kpiResolvedValue" class="text-2xl font-bold text-phb-green mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Diselesaikan mengikut SLA</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-phb-green flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+
+        <div class="bg-white border border-phb-border rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Repositori Knowledge Base</p>
+            <p id="kpiKbValue" class="text-2xl font-bold text-phb-navy mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">SOP & Panduan Teknikal PHB</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-phb-lime/20 text-phb-navy flex items-center justify-center text-lg">
+            <i class="fa-solid fa-book-bookmark"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODUL A: PENGURUSAN TIKET HELPDESK                                -->
+      <!-- ================================================================= -->
+      <section id="ticketsSection" class="space-y-5">
+        <div class="bg-white border border-phb-border rounded-2xl p-5 sm:p-6">
+          <!-- Bar Kawalan & Penapis Tiket -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-phb-border">
+            <div>
+              <h3 id="ticketSectionTitle" class="text-lg font-bold text-phb-navy">Senarai Tiket Sokongan IT</h3>
+              <p id="ticketSectionSubtitle" class="text-xs text-slate-500 mt-0.5">
+                Pantau status aduan teknikal, permohonan akses sistem, dan nota penyelesaian pasukan IT PHB.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Carian Tiket -->
+              <div class="relative flex-grow sm:flex-grow-0">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                <input
+                  type="text"
+                  id="ticketSearchInput"
+                  onkeyup="renderTickets()"
+                  placeholder="Cari ID atau tajuk tiket..."
+                  class="w-full sm:w-56 pl-8 pr-3 py-2 text-xs border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+                />
+              </div>
+
+              <!-- Tapis Status -->
+              <select
+                id="ticketStatusFilter"
+                onchange="renderTickets()"
+                class="px-3 py-2 text-xs font-medium border border-phb-border rounded-xl bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-phb-green"
+              >
+                <option value="ALL">Semua Status</option>
+                <option value="Baharu">Baharu</option>
+                <option value="Dalam Tindakan">Dalam Tindakan</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+
+              <!-- Tapis Keutamaan -->
+              <select
+                id="ticketPriorityFilter"
+                onchange="renderTickets()"
+                class="px-3 py-2 text-xs font-medium border border-phb-border rounded-xl bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-phb-green"
+              >
+                <option value="ALL">Semua Keutamaan</option>
+                <option value="Kritikal">Kritikal</option>
+                <option value="Tinggi">Tinggi</option>
+                <option value="Sederhana">Sederhana</option>
+                <option value="Rendah">Rendah</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Jadual Responsif Tiket -->
+          <div class="overflow-x-auto mt-4">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-phb-border text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50/70">
+                  <th class="py-3 px-4 rounded-tl-xl">ID & Tajuk Tiket</th>
+                  <th class="py-3 px-4">Kategori</th>
+                  <th class="py-3 px-4">Pemohon</th>
+                  <th class="py-3 px-4">Keutamaan</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Pegawai IT</th>
+                  <th class="py-3 px-4 text-right rounded-tr-xl">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Diisi melalui JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Paparan Kosong jika tiada tiket sepadan -->
+          <div id="emptyTicketsState" class="hidden py-12 text-center">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-lg">
+              <i class="fa-solid fa-inbox"></i>
+            </div>
+            <h4 class="text-sm font-bold text-phb-navy">Tiada rekod tiket ditemui</h4>
+            <p class="text-xs text-slate-500 mt-1">Cuba ubah tetapan penapis atau cipta tiket baharu.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODUL B: KNOWLEDGE BASE & IT REPOSITORY                           -->
+      <!-- ================================================================= -->
+      <section id="kbSection" class="hidden space-y-6">
+        <!-- Header Carian & Penapis Knowledge Base -->
+        <div class="bg-phb-navy text-white rounded-2xl p-6 sm:p-8 border-b-4 border-phb-green">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-phb-lime mb-3">
+                <i class="fa-solid fa-database"></i> Repositori Dokumentasi & SOP Teknikal PHB
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Knowledge Base & Panduan Layan Diri</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Rujukan rasmi prosedur operasi standard (SOP), konfigurasi keselamatan Microsoft Entra ID, VPN korporat, dan penyelesaian masalah peranti kakitangan PHB.
+              </p>
+            </div>
+
+            <!-- Bar Carian Masa Nyata -->
+            <div class="w-full lg:w-96">
+              <label for="kbSearchInput" class="sr-only">Cari artikel knowledge base</label>
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+                <input
+                  type="text"
+                  id="kbSearchInput"
+                  onkeyup="renderKbArticles()"
+                  placeholder="Cari panduan (cth: VPN, MFA, SharePoint, Laptop)..."
+                  class="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-phb-lime shadow-sm"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Penapis Kategori KB -->
+          <div class="flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-white/10">
+            <button onclick="setKbCategory('ALL', this)" class="kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-phb-lime text-phb-navy transition">
+              Semua Kategori
+            </button>
+            <button onclick="setKbCategory('Akses & Keselamatan', this)" class="kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition">
+              Akses & Keselamatan
+            </button>
+            <button onclick="setKbCategory('Perisian & M365', this)" class="kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition">
+              Perisian & M365
+            </button>
+            <button onclick="setKbCategory('Rangkaian & VPN', this)" class="kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition">
+              Rangkaian & VPN
+            </button>
+            <button onclick="setKbCategory('Portal Dalaman', this)" class="kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition">
+              Portal Dalaman
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Artikel Knowledge Base -->
+        <div id="kbGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Diisi melalui JavaScript -->
+        </div>
+
+        <!-- Paparan Kosong KB -->
+        <div id="emptyKbState" class="hidden bg-white border border-phb-border rounded-2xl py-12 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-lg">
+            <i class="fa-solid fa-file-circle-question"></i>
+          </div>
+          <h4 class="text-sm font-bold text-phb-navy">Tiada artikel atau SOP sepadan ditemui</h4>
+          <p class="text-xs text-slate-500 mt-1">Sila cuba kata kunci lain atau pilih kategori "Semua Kategori".</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 4. FOOTER KORPORAT PHB                                              -->
+    <!-- =================================================================== -->
+    <footer class="bg-phb-navy text-slate-300 text-xs border-t border-white/10 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+          <p class="text-white font-bold">Pelaburan Hartanah Berhad — Jabatan Teknologi Maklumat (IT)</p>
+          <p class="text-slate-400 mt-0.5">Aras 10, Blok B, Dataran PHB, Saujana Resort, Seksyen U2, 40150 Shah Alam, Selangor.</p>
+        </div>
+        <div class="text-center sm:text-right text-slate-400">
+          <p>&copy; 2026 Pelaburan Hartanah Berhad. Hak Cipta Terpelihara.</p>
+          <p class="text-[11px] text-phb-lime mt-0.5">Portal Operasi Korporat Dalaman — Tidak Mewakili Agensi Kerajaan</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CIPTA TIKET BAHARU (User & Admin)                            -->
+  <!-- ===================================================================== -->
+  <div id="newTicketModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-phb-border shadow-xl overflow-hidden">
+      <div class="bg-phb-navy text-white px-6 py-4 flex items-center justify-between border-b-4 border-phb-green">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-ticket text-phb-lime"></i>
+          <h3 class="font-bold text-base">Cipta Tiket Sokongan IT Baharu</h3>
+        </div>
+        <button onclick="closeModal('newTicketModal')" class="text-slate-300 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitNewTicket(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Aduan / Permohonan <span class="text-red-500">*</span></label>
+          <input
+            type="text"
+            id="newTicketTitle"
+            required
+            placeholder="Cth: Permohonan akses folder SharePoint Kewangan"
+            class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Teknikal <span class="text-red-500">*</span></label>
+            <select id="newTicketCategory" class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-phb-green">
+              <option value="Hardware">Hardware</option>
+              <option value="Software">Software</option>
+              <option value="Akses & Entra ID">Akses & Entra ID</option>
+              <option value="Rangkaian">Rangkaian</option>
+              <option value="Portal Dalaman">Portal Dalaman</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tahap Keutamaan <span class="text-red-500">*</span></label>
+            <select id="newTicketPriority" class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-phb-green">
+              <option value="Rendah">Rendah</option>
+              <option value="Sederhana" selected>Sederhana</option>
+              <option value="Tinggi">Tinggi</option>
+              <option value="Kritikal">Kritikal</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Penerangan Terperinci <span class="text-red-500">*</span></label>
+          <textarea
+            id="newTicketDesc"
+            rows="4"
+            required
+            placeholder="Nyatakan butiran masalah, mesej ralat yang dipaparkan, atau keperluan sistem..."
+            class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+          ></textarea>
+        </div>
+
+        <div class="bg-slate-50 border border-phb-border rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between">
+          <span>Pemohon Berdaftar:</span>
+          <span id="modalApplicantEmail" class="font-semibold text-phb-navy">nurhaliza19398@gmail.com</span>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeModal('newTicketModal')" class="px-4 py-2.5 rounded-xl border border-phb-border text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-phb-navy hover:bg-phb-navyLight text-white text-xs font-semibold transition">
+            Hantar Tiket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BUTIRAN & PENGURUSAN TIKET (Paparan User + Kawalan Admin)    -->
+  <!-- ===================================================================== -->
+  <div id="ticketDetailModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-phb-border shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="bg-phb-navy text-white px-6 py-4 flex items-center justify-between border-b-4 border-phb-green shrink-0">
+        <div>
+          <span id="detailTicketId" class="text-xs font-bold text-phb-lime tracking-wider">ORBIT-1001</span>
+          <h3 id="detailTicketTitle" class="font-bold text-base leading-snug mt-0.5">Tajuk Tiket</h3>
+        </div>
+        <button onclick="closeModal('ticketDetailModal')" class="text-slate-300 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Badan Modal (Boleh skrol) -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-phb-border text-xs">
+          <div>
+            <span class="block text-slate-400">Kategori</span>
+            <span id="detailTicketCategory" class="font-bold text-phb-navy mt-0.5 block">-</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Keutamaan</span>
+            <span id="detailTicketPriority" class="mt-0.5 inline-block">-</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Status Semasa</span>
+            <span id="detailTicketStatus" class="mt-0.5 inline-block">-</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Tarikh Dicipta</span>
+            <span id="detailTicketDate" class="font-semibold text-slate-700 mt-0.5 block">-</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Maklumat Pemohon</span>
+          <p id="detailTicketRequester" class="text-xs font-medium text-slate-700 mt-1">-</p>
+        </div>
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Penerangan Aduan / Permohonan</span>
+          <div id="detailTicketDesc" class="mt-1.5 p-4 rounded-xl bg-white border border-phb-border text-slate-700 text-xs sm:text-sm leading-relaxed whitespace-pre-line"></div>
+        </div>
+
+        <!-- Seksyen Kawalan Khas IT Admin -->
+        <div id="adminTicketControls" class="hidden bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-4">
+          <div class="flex items-center gap-2 text-phb-green font-bold text-xs uppercase tracking-wider">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Panel Tindakan IT Admin</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Kemas Kini Status Tiket</label>
+              <select id="adminEditStatus" class="w-full px-3 py-2 text-xs font-semibold border border-phb-border rounded-xl bg-white">
+                <option value="Baharu">Baharu</option>
+                <option value="Dalam Tindakan">Dalam Tindakan</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pegawai IT Bertugas</label>
+              <select id="adminEditAssignee" class="w-full px-3 py-2 text-xs font-semibold border border-phb-border rounded-xl bg-white">
+                <option value="Belum Ditetapkan">Belum Ditetapkan</option>
+                <option value="Nurhaliza (IT Admin)">Nurhaliza (IT Admin)</option>
+                <option value="Ahmad Faizal (Infrastructure)">Ahmad Faizal (Infrastructure)</option>
+                <option value="Siti Aminah (M365 & Entra ID)">Siti Aminah (M365 & Entra ID)</option>
+                <option value="Hafizuddin (Desktop Support)">Hafizuddin (Desktop Support)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tambah Nota Penyelesaian / Komen Rasmi IT</label>
+            <textarea
+              id="adminNewNote"
+              rows="2"
+              placeholder="Tulis tindakan yang telah diambil atau maklum balas kepada pengguna..."
+              class="w-full px-3 py-2 text-xs border border-phb-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-phb-green"
+            ></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="saveAdminTicketUpdate()" class="bg-phb-green hover:bg-phb-greenDark text-white text-xs font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Simpan Kemas Kini Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Log Aktiviti & Nota Penyelesaian -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Log Aktiviti & Nota Penyelesaian</span>
+          <div id="detailTicketLogs" class="mt-2 space-y-2.5">
+            <!-- Diisi secara dinamik -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-phb-border flex justify-end shrink-0">
+        <button onclick="closeModal('ticketDetailModal')" class="px-4 py-2 rounded-xl bg-phb-navy text-white text-xs font-semibold">
+          Tutup Paparan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BACA ARTIKEL KNOWLEDGE BASE                                  -->
+  <!-- ===================================================================== -->
+  <div id="kbReadModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-phb-border shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-phb-navy text-white px-6 py-4 flex items-center justify-between border-b-4 border-phb-green shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="readKbCode" class="text-xs font-bold px-2 py-0.5 rounded bg-white/15 text-phb-lime">SOP-001</span>
+          <span id="readKbCategory" class="text-xs text-slate-300">Kategori</span>
+        </div>
+        <button onclick="closeModal('kbReadModal')" class="text-slate-300 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <h3 id="readKbTitle" class="text-xl font-bold text-phb-navy leading-snug">Tajuk Artikel</h3>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-4 border-b border-phb-border">
+          <span><i class="fa-solid fa-user-pen mr-1 text-phb-green"></i>Penulis: <strong id="readKbAuthor" class="text-slate-700">-</strong></span>
+          <span><i class="fa-solid fa-calendar-check mr-1 text-phb-green"></i>Kemas Kini: <strong id="readKbDate" class="text-slate-700">-</strong></span>
+        </div>
+        <div id="readKbContent" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-3">
+          <!-- Kandungan artikel -->
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-phb-border flex items-center justify-between shrink-0">
+        <div id="readKbAdminActions" class="hidden flex items-center gap-2">
+          <button id="readKbEditBtn" class="px-3.5 py-2 rounded-xl border border-phb-border bg-white hover:bg-slate-100 text-phb-navy text-xs font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i> Edit Artikel
+          </button>
+          <button id="readKbDeleteBtn" class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i> Padam
+          </button>
+        </div>
+        <button onclick="closeModal('kbReadModal')" class="ml-auto px-4 py-2 rounded-xl bg-phb-navy text-white text-xs font-semibold">
+          Tutup Artikel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: TAMBAH / EDIT ARTIKEL KNOWLEDGE BASE (IT Admin Sahaja)       -->
+  <!-- ===================================================================== -->
+  <div id="kbEditorModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-phb-border shadow-xl overflow-hidden">
+      <div class="bg-phb-navy text-white px-6 py-4 flex items-center justify-between border-b-4 border-phb-green">
+        <h3 id="kbEditorModalTitle" class="font-bold text-base">Tambah Artikel Knowledge Base / SOP</h3>
+        <button onclick="closeModal('kbEditorModal')" class="text-slate-300 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveKbArticle(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editKbId" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kod Dokumen <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="kbDocCode"
+              required
+              placeholder="Cth: SOP-IT-007"
+              class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Repositori <span class="text-red-500">*</span></label>
+            <select id="kbDocCategory" class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-phb-green">
+              <option value="Akses & Keselamatan">Akses & Keselamatan</option>
+              <option value="Perisian & M365">Perisian & M365</option>
+              <option value="Rangkaian & VPN">Rangkaian & VPN</option>
+              <option value="Portal Dalaman">Portal Dalaman</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tajuk Panduan / SOP <span class="text-red-500">*</span></label>
+          <input
+            type="text"
+            id="kbDocTitle"
+            required
+            placeholder="Cth: Tatacara Tetapan Semula Microsoft Authenticator (MFA)"
+            class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ringkasan Pendek <span class="text-red-500">*</span></label>
+          <input
+            type="text"
+            id="kbDocSummary"
+            required
+            placeholder="Ringkasan satu ayat untuk paparan kad repositori..."
+            class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kandungan Lengkap & Langkah Pelaksanaan <span class="text-red-500">*</span></label>
+          <textarea
+            id="kbDocContent"
+            rows="6"
+            required
+            placeholder="Masukkan langkah-langkah terperinci SOP atau panduan teknikal..."
+            class="w-full px-3.5 py-2.5 text-sm border border-phb-border rounded-xl focus:outline-none focus:ring-2 focus:ring-phb-green"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('kbEditorModal')" class="px-4 py-2.5 rounded-xl border border-phb-border text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-phb-green hover:bg-phb-greenDark text-white text-xs font-semibold transition">
+            Simpan ke Repositori
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC (State Management, LocalStorage, UI Rendering)       -->
+  <!-- ===================================================================== -->
+  <script>
+    // Kunci penyimpanan LocalStorage
+    const STORAGE_KEYS = {
+      SESSION: 'phb_orbit_session_v1',
+      TICKETS: 'phb_orbit_tickets_v1',
+      KB: 'phb_orbit_kb_v1'
+    };
+
+    // Data Sampel Awal Tiket Helpdesk Korporat PHB
+    const DEFAULT_TICKETS = [
+      {
+        id: 'ORBIT-1042',
+        title: 'Permohonan Akses Single Sign-On (Entra ID) untuk Portal Internal Audit',
+        category: 'Akses & Entra ID',
+        priority: 'Tinggi',
+        status: 'Dalam Tindakan',
+        requesterEmail: 'nurhaliza19398@gmail.com',
+        requesterName: 'Nurhaliza (Jabatan Korporat)',
+        assignee: 'Siti Aminah (M365 & Entra ID)',
+        createdAt: '08 Dis 2026, 09:15 PG',
+        description: 'Mohon aktifkan kumpulan akses RBAC bagi akaun saya untuk membolehkan semakan log penemuan audit dalaman suku keempat bagi aset komersial PHB.',
+        logs: [
+          { time: '08 Dis 2026, 09:15 PG', author: 'nurhaliza19398@gmail.com', text: 'Tiket dicipta melalui portal PHB ORBIT.' },
+          { time: '08 Dis 2026, 10:05 PG', author: 'Siti Aminah (M365 & Entra ID)', text: 'Pengesahan kelulusan Ketua Jabatan diterima. Sedang mengemas kini polisi kumpulan keselamatan Entra ID.' }
+        ]
+      },
+      {
+        id: 'ORBIT-1041',
+        title: 'Gangguan Sambungan FortiClient VPN Semasa Bekerja Luar Pejabat',
+        category: 'Rangkaian',
+        priority: 'Sederhana',
+        status: 'Selesai',
+        requesterEmail: 'nurhaliza19398@gmail.com',
+        requesterName: 'Nurhaliza (Jabatan Korporat)',
+        assignee: 'Ahmad Faizal (Infrastructure)',
+        createdAt: '05 Dis 2026, 02:30 PTG',
+        description: 'Sambungan VPN terputus pada tahap pengesahan 98% dengan ralat sijil keselamatan selepas kemas kini Windows 11.',
+        logs: [
+          { time: '05 Dis 2026, 02:30 PTG', author: 'nurhaliza19398@gmail.com', text: 'Tiket dicipta.' },
+          { time: '05 Dis 2026, 03:45 PTG', author: 'Ahmad Faizal (Infrastructure)', text: 'Profil VPN telah dikonfigurasi semula dan sijil root korporat PHB dikemas kini. Sila rujuk artikel SOP-IT-003 untuk panduan pantas.' }
+        ]
+      },
+      {
+        id: 'ORBIT-1043',
+        title: 'Kerosakan Port USB-C & Pengecasan pada Laptop Korporat Dell Latitude',
+        category: 'Hardware',
+        priority: 'Kritikal',
+        status: 'Baharu',
+        requesterEmail: 'amirul.hakim@phb.com.my',
+        requesterName: 'Amirul Hakim (Pelaburan Hartanah)',
+        assignee: 'Belum Ditetapkan',
+        createdAt: '08 Dis 2026, 11:20 PG',
+        description: 'Port pengecasan utama tidak berfungsi sejak pagi ini dan bateri berbaki 12%. Memerlukan unit gantian sementara untuk mesyuarat jawatankuasa petang ini.',
+        logs: [
+          { time: '08 Dis 2026, 11:20 PG', author: 'amirul.hakim@phb.com.my', text: 'Tiket berkeutamaan Kritikal dihantar.' }
+        ]
+      },
+      {
+        id: 'ORBIT-1040',
+        title: 'Sync Pustaka Dokumen SharePoint Online Perlahan di File Explorer',
+        category: 'Software',
+        priority: 'Rendah',
+        status: 'Dalam Tindakan',
+        requesterEmail: 'farah.nabila@phb.com.my',
+        requesterName: 'Farah Nabila (Kewangan & Akaun)',
+        assignee: 'Hafizuddin (Desktop Support)',
+        createdAt: '07 Dis 2026, 04:10 PTG',
+        description: 'Fail kewangan dalam folder SharePoint mengambil masa lama untuk dimuat turun melalui klien OneDrive.',
+        logs: [
+          { time: '07 Dis 2026, 04:10 PTG', author: 'farah.nabila@phb.com.my', text: 'Tiket dicipta.' },
+          { time: '08 Dis 2026, 08:50 PG', author: 'Hafizuddin (Desktop Support)', text: 'Menjadualkan sesi pembersihan cache OneDrive dan semakan kuota storan pada jam 2:30 petang ini.' }
+        ]
+      },
+      {
+        id: 'ORBIT-1039',
+        title: 'Kemas Kini Katalog Inventori Cenderamata dalam Portal PHB iGift',
+        category: 'Portal Dalaman',
+        priority: 'Sederhana',
+        status: 'Selesai',
+        requesterEmail: 'rosli.rahman@phb.com.my',
+        requesterName: 'Rosli Rahman (Komunikasi Korporat)',
+        assignee: 'Nurhaliza (IT Admin)',
+        createdAt: '04 Dis 2026, 10:00 PG',
+        description: 'Mohon muat naik 4 item cenderamata korporat baharu dan aktifkan aliran kelulusan pengurus untuk tempahan acara hujung tahun.',
+        logs: [
+          { time: '04 Dis 2026, 10:00 PG', author: 'rosli.rahman@phb.com.my', text: 'Tiket dicipta.' },
+          { time: '04 Dis 2026, 01:20 PTG', author: 'Nurhaliza (IT Admin)', text: 'Senarai inventori telah dikemas kini dalam pangkalan data PHB iGift dan aliran Power Automate disahkan aktif.' }
+        ]
+      }
+    ];
+
+    // Data Sampel Awal Knowledge Base & IT Repository
+    const DEFAULT_KB = [
+      {
+        id: 'kb-1',
+        code: 'SOP-IT-001',
+        category: 'Akses & Keselamatan',
+        title: 'Panduan Pengaktifan & Tetapan Semula Microsoft Entra ID MFA',
+        summary: 'Langkah rasmi mendaftar aplikasi Microsoft Authenticator bagi keselamatan log masuk akaun korporat PHB.',
+        author: 'Pasukan Keselamatan Siber PHB',
+        updatedAt: '01 Dis 2026',
+        content: `1. Layari portal keselamatan akaun rasmi di https://mysignins.microsoft.com/security-info menggunakan pelayar web.\n2. Log masuk menggunakan e-mel rasmi korporat dan kata laluan semasa.\n3. Klik "+ Add sign-in method" dan pilih "Authenticator app".\n4. Imbas kod QR yang dipaparkan menggunakan aplikasi Microsoft Authenticator pada telefon pintar anda.\n5. Sahkan nombor pengesahan dua angka (Number Matching) yang muncul pada skrin.\n\nNota Penting: Jika anda menukar peranti telefon pintar baharu, sila hubungi Meja Bantuan IT melalui tiket PHB ORBIT untuk penetapan semula sesi MFA.`
+      },
+      {
+        id: 'kb-2',
+        code: 'SOP-IT-002',
+        category: 'Perisian & M365',
+        title: 'Amalan Terbaik Perkongsian Fail & Pengurusan Kebenaran SharePoint Online',
+        summary: 'Garis panduan tadbir urus dokumen sulit dalaman serta kawalan pautan perkongsian Microsoft 365.',
+        author: 'Siti Aminah (M365 Lead)',
+        updatedAt: '28 Nov 2026',
+        content: `1. Pastikan setiap dokumen diklasifikasikan mengikut tahap kerahsiaan syarikat sebelum dimuat naik ke pustaka SharePoint.\n2. Elakkan memilih pilihan "Anyone with the link" bagi dokumen operasi dan kewangan PHB.\n3. Gunakan pilihan "People in Pelaburan Hartanah Berhad with the link" atau "Specific people" untuk perkongsian terkawal.\n4. Semak akses folder jabatan secara berkala setiap suku tahun bagi memastikan kakitangan yang bertukar jabatan dikemas kini hak aksesnya.`
+      },
+      {
+        id: 'kb-3',
+        code: 'SOP-IT-003',
+        category: 'Rangkaian & VPN',
+        title: 'Konfigurasi & Penyelesaian Ralat Sambungan FortiClient VPN Korporat',
+        summary: 'Tatacara menyambung ke rangkaian dalaman PHB dengan selamat semasa bertugas di luar pejabat.',
+        author: 'Ahmad Faizal (Network & Infra)',
+        updatedAt: '05 Dis 2026',
+        content: `1. Pastikan sambungan internet tempatan (Wi-Fi / Hotspot) stabil sebelum melancarkan aplikasi FortiClient VPN.\n2. Pilih profil sambungan "PHB-Corporate-SSL-VPN".\n3. Klik "SAML Login" dan lengkapkan pengesahan Microsoft Entra ID beserta MFA.\n4. Jika sambungan terhenti pada 98%, tutup aplikasi FortiClient sepenuhnya melalui System Tray, semak tarikh & masa sistem Windows (Auto-sync), dan cuba sambung semula.`
+      },
+      {
+        id: 'kb-4',
+        code: 'SOP-IT-004',
+        category: 'Portal Dalaman',
+        title: 'Manual Pengguna Portal PHB ORBIT, iGift & Internal Audit Register',
+        summary: 'Rujukan pantas navigasi sistem digital bersepadu dan aliran kelulusan dalaman PHB.',
+        author: 'Nurhaliza (IT Admin)',
+        updatedAt: '06 Dis 2026',
+        content: `1. Semua sistem dalaman PHB menggunakan pengesahan tunggal (Single Sign-On) berasaskan peranan (RBAC).\n2. Untuk aduan teknikal perkakasan atau perisian, cipta tiket melalui PHB ORBIT dengan menyertakan tangkapan skrin ralat.\n3. Tempahan cenderamata korporat melalui PHB iGift perlu dihantar sekurang-kurangnya 3 hari bekerja sebelum tarikh acara rasmi.\n4. Pegawai penyelaras audit boleh memuat naik bukti pematuhan dalam format PDF ke dalam Internal Audit Register sebelum tarikh akhir SLA.`
+      },
+      {
+        id: 'kb-5',
+        code: 'SOP-IT-005',
+        category: 'Akses & Keselamatan',
+        title: 'Prosedur Pelaporan E-mel Pancingan Data (Phishing) & Insiden Siber',
+        summary: 'Tindakan segera apabila menerima e-mel mencurigakan atau pautan luar yang tidak disahkan.',
+        author: 'Pasukan Keselamatan Siber PHB',
+        updatedAt: '20 Nov 2026',
+        content: `1. JANGAN klik sebarang pautan atau memuat turun lampiran daripada pengirim luar yang meragukan.\n2. Gunakan butang "Report Phishing" pada bar menu Microsoft Outlook.\n3. Sekiranya anda telah terklik pautan mencurigakan, putuskan sambungan Wi-Fi/kabel rangkaian dengan segera dan hubungi Meja Bantuan IT PHB untuk pengasingan peranti serta penukaran kata laluan.`
+      }
+    ];
+
+    // State Semasa Aplikasi
+    let currentSession = null; // { email: string, role: 'user' | 'admin' }
+    let ticketsData = [];
+    let kbData = [];
+    let activeTab = 'tickets';
+    let selectedKbCategory = 'ALL';
+    let currentViewingTicketId = null;
+
+    // =========================================================================
+    // INISIALISASI APLIKASI
+    // =========================================================================
+    function initApp() {
+      // Muatkan data tiket dari localStorage atau gunakan data lalai
+      const savedTickets = localStorage.getItem(STORAGE_KEYS.TICKETS);
+      ticketsData = savedTickets ? JSON.parse(savedTickets) : [...DEFAULT_TICKETS];
+      if (!savedTickets) saveTicketsToStorage();
+
+      // Muatkan data KB dari localStorage atau gunakan data lalai
+      const savedKb = localStorage.getItem(STORAGE_KEYS.KB);
+      kbData = savedKb ? JSON.parse(savedKb) : [...DEFAULT_KB];
+      if (!savedKb) saveKbToStorage();
+
+      // Semak sesi log masuk sedia ada
+      const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
+      if (savedSession) {
+        currentSession = JSON.parse(savedSession);
+        showMainApp();
+      } else {
+        showLoginScreen();
+      }
+    }
+
+    function saveTicketsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.TICKETS, JSON.stringify(ticketsData));
+    }
+
+    function saveKbToStorage() {
+      localStorage.setItem(STORAGE_KEYS.KB, JSON.stringify(kbData));
+    }
+
+    // =========================================================================
+    // KAWALAN LOG MASUK & PERANAN (USER / ADMIN)
+    // =========================================================================
+    function handleLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const roleInput = document.querySelector('input[name="loginRole"]:checked').value;
+
+      if (!emailInput) return;
+
+      currentSession = {
+        email: emailInput,
+        role: roleInput
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showMainApp();
+      showToast(`Selamat datang, ${emailInput} (${roleInput === 'admin' ? 'IT Admin' : 'Staff / User'})`, 'success');
+    }
+
+    function quickLogin(role) {
+      const emailInput = document.getElementById('loginEmail').value.trim().toLowerCase() || 'nurhaliza19398@gmail.com';
+      currentSession = {
+        email: emailInput,
+        role: role
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      showMainApp();
+      showToast(`Log masuk pantas sebagai ${role === 'admin' ? 'IT Admin' : 'Staff / User'}`, 'success');
+    }
+
+    function switchRole(newRole) {
+      if (!currentSession || currentSession.role === newRole) return;
+      currentSession.role = newRole;
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+      updateRoleUI();
+      renderAll();
+      showToast(`Peranan ditukar kepada ${newRole === 'admin' ? 'IT Admin (Akses Penuh)' : 'Staff / User'}`, 'info');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      currentSession = null;
+      showLoginScreen();
+      showToast('Anda telah berjaya log keluar daripada PHB ORBIT.', 'info');
+    }
+
+    function showLoginScreen() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('flex');
+    }
+
+    function showMainApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('mainApp').classList.add('flex');
+      updateRoleUI();
+      renderAll();
+    }
+
+    function updateRoleUI() {
+      const isAdmin = currentSession.role === 'admin';
+
+      // Kemas kini paparan e-mel & peranan di header
+      document.getElementById('headerUserEmail').textContent = currentSession.email;
+      document.getElementById('modalApplicantEmail').textContent = currentSession.email;
+
+      const roleBadge = document.getElementById('headerRoleBadge');
+      roleBadge.textContent = isAdmin ? 'Peranan: IT Admin' : 'Peranan: Staff / User';
+      roleBadge.className = isAdmin
+        ? 'text-[11px] font-semibold text-phb-green'
+        : 'text-[11px] font-semibold text-phb-navy';
+
+      // Gaya butang penukar peranan di header
+      const userBtn = document.getElementById('switchUserBtn');
+      const adminBtn = document.getElementById('switchAdminBtn');
+
+      if (isAdmin) {
+        adminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-phb-green text-white shadow-xs transition flex items-center gap-1.5';
+        userBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-phb-navy transition flex items-center gap-1.5';
+      } else {
+        userBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-phb-navy text-white shadow-xs transition flex items-center gap-1.5';
+        adminBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-phb-green transition flex items-center gap-1.5';
+      }
+
+      // Kemas kini Banner Status Peranan
+      const banner = document.getElementById('roleBanner');
+      const bannerIcon = document.getElementById('roleBannerIcon');
+      const bannerTitle = document.getElementById('roleBannerTitle');
+      const bannerTag = document.getElementById('roleBannerTag');
+      const bannerDesc = document.getElementById('roleBannerDesc');
+      const adminNewKbTopBtn = document.getElementById('adminNewKbTopBtn');
+
+      if (isAdmin) {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        bannerIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white bg-phb-green';
+        bannerIcon.innerHTML = '<i class="fa-solid fa-user-shield"></i>';
+        bannerTitle.textContent = `Mod Pentadbir IT (IT Admin) — ${currentSession.email}`;
+        bannerTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-phb-green';
+        bannerTag.textContent = 'Akses Penuh Semua Tiket & Repositori';
+        bannerDesc.textContent = 'Anda melihat semua tiket daripada seluruh kakitangan PHB, boleh mengemas kini status penyelesaian, serta menambah atau menyunting artikel Knowledge Base.';
+        adminNewKbTopBtn.classList.remove('hidden');
+
+        document.getElementById('ticketSectionTitle').textContent = 'Semua Tiket Sokongan IT (Paparan Pentadbir)';
+        document.getElementById('ticketSectionSubtitle').textContent = 'Urus tugasan pegawai IT, status SLA, dan nota penyelesaian bagi seluruh organisasi.';
+      } else {
+        banner.className = 'rounded-2xl p-4 sm:p-5 border border-phb-border bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        bannerIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white bg-phb-navy';
+        bannerIcon.innerHTML = '<i class="fa-solid fa-user-tie"></i>';
+        bannerTitle.textContent = `Mod Pengguna Kakitangan (Staff / User) — ${currentSession.email}`;
+        bannerTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-phb-navy';
+        bannerTag.textContent = 'Paparan Tiket Peribadi & Panduan Layan Diri';
+        bannerDesc.textContent = 'Anda boleh menghantar aduan atau permohonan IT baharu, memantau status tiket anda sendiri, dan merujuk panduan teknikal dalam Knowledge Base.';
+        adminNewKbTopBtn.classList.add('hidden');
+
+        document.getElementById('ticketSectionTitle').textContent = 'Tiket Sokongan IT Saya';
+        document.getElementById('ticketSectionSubtitle').textContent = `Menunjukkan rekod tiket yang dihantar oleh ${currentSession.email}.`;
+      }
+    }
+
+    // =========================================================================
+    // PENUKARAN TAB MODUL (TIKET vs KNOWLEDGE BASE)
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const ticketsSection = document.getElementById('ticketsSection');
+      const kbSection = document.getElementById('kbSection');
+      const tabTicketsBtn = document.getElementById('tabTicketsBtn');
+      const tabKbBtn = document.getElementById('tabKbBtn');
+
+      if (tabName === 'tickets') {
+        ticketsSection.classList.remove('hidden');
+        kbSection.classList.add('hidden');
+
+        tabTicketsBtn.className = 'py-3 text-sm font-semibold border-b-2 border-phb-green text-phb-navy flex items-center gap-2 whitespace-nowrap transition';
+        tabKbBtn.className = 'py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-phb-navy flex items-center gap-2 whitespace-nowrap transition';
+      } else {
+        ticketsSection.classList.add('hidden');
+        kbSection.classList.remove('hidden');
+
+        tabKbBtn.className = 'py-3 text-sm font-semibold border-b-2 border-phb-green text-phb-navy flex items-center gap-2 whitespace-nowrap transition';
+        tabTicketsBtn.className = 'py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-phb-navy flex items-center gap-2 whitespace-nowrap transition';
+      }
+    }
+
+    // =========================================================================
+    // RENDER KPI, TIKET & KNOWLEDGE BASE
+    // =========================================================================
+    function renderAll() {
+      updateKpis();
+      renderTickets();
+      renderKbArticles();
+    }
+
+    function getVisibleTicketsForRole() {
+      if (currentSession.role === 'admin') {
+        return ticketsData;
+      }
+      return ticketsData.filter(t => t.requesterEmail.toLowerCase() === currentSession.email.toLowerCase());
+    }
+
+    function updateKpis() {
+      const visibleTickets = getVisibleTicketsForRole();
+      const total = visibleTickets.length;
+      const openCount = visibleTickets.filter(t => t.status === 'Baharu' || t.status === 'Dalam Tindakan').length;
+      const resolvedCount = visibleTickets.filter(t => t.status === 'Selesai').length;
+      const kbCount = kbData.length;
+
+      document.getElementById('kpiTotalLabel').textContent = currentSession.role === 'admin' ? 'Jumlah Semua Tiket' : 'Tiket Saya';
+      document.getElementById('kpiTotalValue').textContent = total;
+      document.getElementById('kpiOpenValue').textContent = openCount;
+      document.getElementById('kpiResolvedValue').textContent = resolvedCount;
+      document.getElementById('kpiKbValue').textContent = kbCount;
+
+      document.getElementById('tabTicketCount').textContent = total;
+      document.getElementById('tabKbCount').textContent = kbCount;
+    }
+
+    function getPriorityBadge(priority) {
+      const styles = {
+        'Kritikal': 'bg-red-50 text-red-700 border-red-200',
+        'Tinggi': 'bg-orange-50 text-orange-700 border-orange-200',
+        'Sederhana': 'bg-blue-50 text-blue-700 border-blue-200',
+        'Rendah': 'bg-slate-100 text-slate-600 border-slate-200'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${styles[priority] || styles['Sederhana']}">${priority}</span>`;
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Selesai') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-phb-green border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-phb-green"></span>Selesai</span>`;
+      }
+      if (status === 'Dalam Tindakan') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Dalam Tindakan</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Baharu</span>`;
+    }
+
+    function renderTickets() {
+      const tbody = document.getElementById('ticketsTableBody');
+      const emptyState = document.getElementById('emptyTicketsState');
+
+      const searchQuery = document.getElementById('ticketSearchInput').value.toLowerCase();
+      const statusFilter = document.getElementById('ticketStatusFilter').value;
+      const priorityFilter = document.getElementById('ticketPriorityFilter').value;
+
+      const baseTickets = getVisibleTicketsForRole();
+      const filtered = baseTickets.filter(ticket => {
+        const matchesSearch =
+          ticket.id.toLowerCase().includes(searchQuery) ||
+          ticket.title.toLowerCase().includes(searchQuery) ||
+          ticket.requesterEmail.toLowerCase().includes(searchQuery);
+        const matchesStatus = statusFilter === 'ALL' || ticket.status === statusFilter;
+        const matchesPriority = priorityFilter === 'ALL' || ticket.priority === priorityFilter;
+        return matchesSearch && matchesStatus && matchesPriority;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const isAdmin = currentSession.role === 'admin';
+
+      tbody.innerHTML = filtered.map(ticket => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-phb-navy bg-phb-navy/5 px-2 py-0.5 rounded">${ticket.id}</span>
+              <span class="text-[11px] text-slate-400">${ticket.createdAt}</span>
+            </div>
+            <button onclick="openTicketDetail('${ticket.id}')" class="text-left font-semibold text-slate-800 hover:text-phb-green transition mt-1 block line-clamp-1">
+              ${escapeHtml(ticket.title)}
+            </button>
+          </td>
+          <td class="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">
+            ${escapeHtml(ticket.category)}
+          </td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">
+            <div class="font-medium text-slate-800">${escapeHtml(ticket.requesterName || ticket.requesterEmail)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(ticket.requesterEmail)}</div>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            ${getPriorityBadge(ticket.priority)}
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            ${getStatusBadge(ticket.status)}
+          </td>
+          <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">
+            ${escapeHtml(ticket.assignee)}
+          </td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap">
+            <button
+              onclick="openTicketDetail('${ticket.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${isAdmin ? 'bg-phb-green/10 text-phb-green hover:bg-phb-green hover:text-white' : 'bg-slate-100 text-phb-navy hover:bg-phb-navy hover:text-white'} transition"
+            >
+              <i class="fa-solid ${isAdmin ? 'fa-sliders' : 'fa-eye'}"></i>
+              <span>${isAdmin ? 'Urus' : 'Lihat'}</span>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CIPTA & KEMAS KINI TIKET
+    // =========================================================================
+    function openNewTicketModal() {
+      document.getElementById('newTicketTitle').value = '';
+      document.getElementById('newTicketDesc').value = '';
+      document.getElementById('newTicketCategory').value = 'Software';
+      document.getElementById('newTicketPriority').value = 'Sederhana';
+      document.getElementById('newTicketModal').classList.remove('hidden');
+    }
+
+    function submitNewTicket(event) {
+      event.preventDefault();
+      const title = document.getElementById('newTicketTitle').value.trim();
+      const category = document.getElementById('newTicketCategory').value;
+      const priority = document.getElementById('newTicketPriority').value;
+      const description = document.getElementById('newTicketDesc').value.trim();
+
+      const nextNum = 1044 + ticketsData.length;
+      const newTicket = {
+        id: `ORBIT-${nextNum}`,
+        title,
+        category,
+        priority,
+        status: 'Baharu',
+        requesterEmail: currentSession.email,
+        requesterName: currentSession.email === 'nurhaliza19398@gmail.com' ? 'Nurhaliza (Kakitangan PHB)' : currentSession.email,
+        assignee: 'Belum Ditetapkan',
+        createdAt: getFormattedNow(),
+        description,
+        logs: [
+          {
+            time: getFormattedNow(),
+            author: currentSession.email,
+            text: 'Tiket baharu didaftarkan melalui portal PHB ORBIT.'
+          }
+        ]
+      };
+
+      ticketsData.unshift(newTicket);
+      saveTicketsToStorage();
+      closeModal('newTicketModal');
+      switchTab('tickets');
+      renderAll();
+      showToast(`Tiket ${newTicket.id} berjaya dihantar!`, 'success');
+    }
+
+    function openTicketDetail(ticketId) {
+      const ticket = ticketsData.find(t => t.id === ticketId);
+      if (!ticket) return;
+
+      currentViewingTicketId = ticketId;
+      const isAdmin = currentSession.role === 'admin';
+
+      document.getElementById('detailTicketId').textContent = ticket.id;
+      document.getElementById('detailTicketTitle').textContent = ticket.title;
+      document.getElementById('detailTicketCategory').textContent = ticket.category;
+      document.getElementById('detailTicketPriority').innerHTML = getPriorityBadge(ticket.priority);
+      document.getElementById('detailTicketStatus').innerHTML = getStatusBadge(ticket.status);
+      document.getElementById('detailTicketDate').textContent = ticket.createdAt;
+      document.getElementById('detailTicketRequester').textContent = `${ticket.requesterName || ''} (${ticket.requesterEmail})`;
+      document.getElementById('detailTicketDesc').textContent = ticket.description;
+
+      // Kawalan Admin
+      const adminPanel = document.getElementById('adminTicketControls');
+      if (isAdmin) {
+        adminPanel.classList.remove('hidden');
+        document.getElementById('adminEditStatus').value = ticket.status;
+        document.getElementById('adminEditAssignee').value = ticket.assignee;
+        document.getElementById('adminNewNote').value = '';
+      } else {
+        adminPanel.classList.add('hidden');
+      }
+
+      renderTicketLogs(ticket.logs);
+      document.getElementById('ticketDetailModal').classList.remove('hidden');
+    }
+
+    function renderTicketLogs(logs) {
+      const container = document.getElementById('detailTicketLogs');
+      container.innerHTML = logs.map(log => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-phb-border text-xs">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+            <span class="font-bold text-phb-navy">${escapeHtml(log.author)}</span>
+            <span>${escapeHtml(log.time)}</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(log.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function saveAdminTicketUpdate() {
+      if (currentSession.role !== 'admin' || !currentViewingTicketId) return;
+
+      const ticket = ticketsData.find(t => t.id === currentViewingTicketId);
+      if (!ticket) return;
+
+      const newStatus = document.getElementById('adminEditStatus').value;
+      const newAssignee = document.getElementById('adminEditAssignee').value;
+      const noteText = document.getElementById('adminNewNote').value.trim();
+
+      const changes = [];
+      if (ticket.status !== newStatus) changes.push(`Status ditukar kepada "${newStatus}"`);
+      if (ticket.assignee !== newAssignee) changes.push(`Pegawai bertugas ditetapkan kepada "${newAssignee}"`);
+
+      ticket.status = newStatus;
+      ticket.assignee = newAssignee;
+
+      if (noteText || changes.length > 0) {
+        const logSummary = [
+          changes.length > 0 ? `[${changes.join(' | ')}]` : '',
+          noteText
+        ].filter(Boolean).join(' ');
+
+        ticket.logs.push({
+          time: getFormattedNow(),
+          author: `${currentSession.email} (IT Admin)`,
+          text: logSummary
+        });
+      }
+
+      saveTicketsToStorage();
+      document.getElementById('detailTicketStatus').innerHTML = getStatusBadge(ticket.status);
+      document.getElementById('adminNewNote').value = '';
+      renderTicketLogs(ticket.logs);
+      renderAll();
+      showToast(`Tiket ${ticket.id} telah dikemas kini.`, 'success');
+    }
+
+    // =========================================================================
+    // KNOWLEDGE BASE & REPOSITORY (BACA, CARI, TAMBAH, EDIT, PADAM)
+    // =========================================================================
+    function setKbCategory(category, btnElement) {
+      selectedKbCategory = category;
+      document.querySelectorAll('.kb-cat-btn').forEach(btn => {
+        btn.className = 'kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition';
+      });
+      btnElement.className = 'kb-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-phb-lime text-phb-navy transition';
+      renderKbArticles();
+    }
+
+    function renderKbArticles() {
+      const grid = document.getElementById('kbGrid');
+      const emptyState = document.getElementById('emptyKbState');
+      const query = document.getElementById('kbSearchInput').value.toLowerCase();
+
+      const filtered = kbData.filter(article => {
+        const matchesCat = selectedKbCategory === 'ALL' || article.category === selectedKbCategory;
+        const matchesQuery =
+          article.code.toLowerCase().includes(query) ||
+          article.title.toLowerCase().includes(query) ||
+          article.summary.toLowerCase().includes(query) ||
+          article.content.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const isAdmin = currentSession.role === 'admin';
+
+      grid.innerHTML = filtered.map(article => `
+        <article class="bg-white border border-phb-border rounded-2xl p-6 hover:border-phb-green transition flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-phb-navy text-phb-lime tracking-wide">
+                ${escapeHtml(article.code)}
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                ${escapeHtml(article.category)}
+              </span>
+            </div>
+
+            <h4 class="text-base font-bold text-phb-navy mb-2 leading-snug">
+              ${escapeHtml(article.title)}
+            </h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              ${escapeHtml(article.summary)}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400">
+              <i class="fa-regular fa-clock mr-1"></i>${escapeHtml(article.updatedAt)}
+            </span>
+
+            <div class="flex items-center gap-2">
+              ${isAdmin ? `
+                <button onclick="openKbEditorModal('${article.id}')" title="Sunting Artikel" class="p-1.5 rounded-lg text-slate-500 hover:text-phb-navy hover:bg-slate-100 transition">
+                  <i class="fa-solid fa-pen-to-square text-xs"></i>
+                </button>
+              ` : ''}
+              <button
+                onclick="openReadKbModal('${article.id}')"
+                class="text-xs font-semibold text-phb-green hover:text-phb-navy inline-flex items-center gap-1 transition"
+              >
+                <span>Baca SOP</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openReadKbModal(kbId) {
+      const article = kbData.find(a => a.id === kbId);
+      if (!article) return;
+
+      document.getElementById('readKbCode').textContent = article.code;
+      document.getElementById('readKbCategory').textContent = article.category;
+      document.getElementById('readKbTitle').textContent = article.title;
+      document.getElementById('readKbAuthor').textContent = article.author;
+      document.getElementById('readKbDate').textContent = article.updatedAt;
+      document.getElementById('readKbContent').textContent = article.content;
+
+      const adminActions = document.getElementById('readKbAdminActions');
+      if (currentSession.role === 'admin') {
+        adminActions.classList.remove('hidden');
+        document.getElementById('readKbEditBtn').onclick = () => {
+          closeModal('kbReadModal');
+          openKbEditorModal(article.id);
+        };
+        document.getElementById('readKbDeleteBtn').onclick = () => {
+          deleteKbArticle(article.id);
+        };
+      } else {
+        adminActions.classList.add('hidden');
+      }
+
+      document.getElementById('kbReadModal').classList.remove('hidden');
+    }
+
+    function openKbEditorModal(kbId = null) {
+      if (currentSession.role !== 'admin') return;
+
+      const modalTitle = document.getElementById('kbEditorModalTitle');
+      if (kbId) {
+        const article = kbData.find(a => a.id === kbId);
+        if (!article) return;
+        modalTitle.textContent = `Sunting Dokumen (${article.code})`;
+        document.getElementById('editKbId').value = article.id;
+        document.getElementById('kbDocCode').value = article.code;
+        document.getElementById('kbDocCategory').value = article.category;
+        document.getElementById('kbDocTitle').value = article.title;
+        document.getElementById('kbDocSummary').value = article.summary;
+        document.getElementById('kbDocContent').value = article.content;
+      } else {
+        modalTitle.textContent = 'Tambah Artikel Knowledge Base / SOP Baharu';
+        document.getElementById('editKbId').value = '';
+        document.getElementById('kbDocCode').value = `SOP-IT-00${kbData.length + 1}`;
+        document.getElementById('kbDocCategory').value = 'Akses & Keselamatan';
+        document.getElementById('kbDocTitle').value = '';
+        document.getElementById('kbDocSummary').value = '';
+        document.getElementById('kbDocContent').value = '';
+      }
+
+      document.getElementById('kbEditorModal').classList.remove('hidden');
+    }
+
+    function saveKbArticle(event) {
+      event.preventDefault();
+      if (currentSession.role !== 'admin') return;
+
+      const editId = document.getElementById('editKbId').value;
+      const code = document.getElementById('kbDocCode').value.trim();
+      const category = document.getElementById('kbDocCategory').value;
+      const title = document.getElementById('kbDocTitle').value.trim();
+      const summary = document.getElementById('kbDocSummary').value.trim();
+      const content = document.getElementById('kbDocContent').value.trim();
+
+      if (editId) {
+        const index = kbData.findIndex(a => a.id === editId);
+        if (index !== -1) {
+          kbData[index] = {
+            ...kbData[index],
+            code,
+            category,
+            title,
+            summary,
+            content,
+            updatedAt: getFormattedDateOnly()
+          };
+          showToast(`Artikel ${code} berjaya dikemas kini.`, 'success');
+        }
+      } else {
+        const newArticle = {
+          id: 'kb-' + Date.now(),
+          code,
+          category,
+          title,
+          summary,
+          content,
+          author: `${currentSession.email} (IT Admin)`,
+          updatedAt: getFormattedDateOnly()
+        };
+        kbData.unshift(newArticle);
+        showToast(`Artikel baharu ${code} ditambah ke repositori.`, 'success');
+      }
+
+      saveKbToStorage();
+      closeModal('kbEditorModal');
+      switchTab('kb');
+      renderAll();
+    }
+
+    function deleteKbArticle(kbId) {
+      if (currentSession.role !== 'admin') return;
+      const target = kbData.find(a => a.id === kbId);
+      kbData = kbData.filter(a => a.id !== kbId);
+      saveKbToStorage();
+      closeModal('kbReadModal');
+      renderAll();
+      showToast(`Artikel ${target ? target.code : ''} telah dipadam daripada repositori.`, 'info');
+    }
+
+    // =========================================================================
+    // UTILITI MODAL, TOAST & FORMAT TARIKH
+    // =========================================================================
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-phb-lime' : 'border-sky-400';
+
+      toast.className = `bg-phb-navy text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border-l-4 ${borderColor} flex items-center gap-2.5 transition-all duration-300`;
+      toast.innerHTML = `
+        <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-phb-lime' : 'fa-circle-info text-sky-400'}"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function getFormattedNow() {
+      const now = new Date();
+      const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const period = hours >= 12 ? 'PTG' : 'PG';
+      hours = hours % 12 || 12;
+      return `${day} ${month} ${year}, ${String(hours).padStart(2, '0')}:${minutes} ${period}`;
+    }
+
+    function getFormattedDateOnly() {
+      const now = new Date();
+      const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+      return `${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Jalankan aplikasi selepas halaman dimuatkan
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
